@@ -2,7 +2,9 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · **Bahasa Indonesia** · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.1** adalah pembaca berita dan pusat informasi serbaguna. Gabungkan langganan Anda dalam satu feed, unduh artikel beserta gambar, dan baca secara offline. RSSrd tidak memerlukan akun maupun server yang dikelola sendiri.
+**RSSrd 1.0.31** adalah pembaca berita dan pusat informasi serbaguna. Gabungkan langganan Anda dalam satu feed, unduh artikel beserta gambar, dan baca secara offline. RSSrd tidak memerlukan akun maupun server yang dikelola sendiri.
+
+Aplikasi menggunakan antarmuka Android native dan mendukung terjemahan mesin offline, penyimpanan data lokal, serta pencadangan otomatis. RSSrd tidak memerlukan pendaftaran atau server sendiri.
 
 ## Mulai cepat
 
@@ -13,6 +15,7 @@
     3. Situs web tanpa RSS
     4. Pemantauan perubahan halaman
     5. Google News
+    6. Kanal Telegram publik
 3. Masukkan alamat situs web, feed, atau kanal. Jika diinginkan, tentukan nama dan folder.
 4. Pilih apakah teks lengkap artikel, gambar, dan terjemahan perlu diunduh. Simpan langganan.
 5. Kembali ke feed dan ketuk tombol perbarui. Tab **Semua** menampilkan artikel dari semua sumber yang diaktifkan. Ketuk ikon sumber untuk membuka feed tersendiri.
@@ -62,6 +65,8 @@ Untuk melacak harga produk, Anda dapat menentukan `#price` atau `.product .price
 - Geser untuk berpindah antarartikel. Saat membuka kembali artikel, lanjutkan membaca dari posisi yang tersimpan.
 - Sesuaikan ukuran font, perataan teks, tema, dan warna aksen. Antarmuka mendukung 21 bahasa (Inggris, Jerman, Spanyol, Prancis, Italia, Portugis, Belanda, Polandia, Ukraina, Turki, Arab, Rusia, Persia, Ibrani, Hindi, Indonesia, Jepang, Korea, Thai, Vietnam, dan Mandarin) serta 22 varian lokalisasi, termasuk bahasa Tionghoa Sederhana dan Tradisional.
 - Gunakan penanda dan riwayat membaca serta buka artikel asli di browser.
+- Penampil artikel native.
+- Menampilkan gambar dalam layar penuh.
 
 ### Membaca offline
 
@@ -73,25 +78,26 @@ Untuk menyimpan artikel tersendiri tanpa berlangganan sumber, buka artikel di br
 
 Di **Pengaturan → Terjemahan**, pilih bahasa target dan waktu dimulainya terjemahan. Tersedia tiga mode: sesuai permintaan, saat dibuka, dan saat diunduh. Anda dapat memilih mode terjemahan terpisah untuk setiap langganan.
 
-RSSrd menggunakan Google ML Kit untuk deteksi bahasa dan terjemahan pada perangkat. Secara default, aplikasi mengunduh model bahasa untuk pertama kalinya melalui Wi-Fi. Setelah itu terjemahan tersedia secara offline. Anda dapat kembali ke teks asli atau menampilkan kedua versi. Di bagian **Penyimpanan**, Anda dapat menghapus terjemahan yang disimpan dan model bahasa yang diunduh secara terpisah.
+RSSrd menggunakan Google ML Kit untuk deteksi bahasa dan terjemahan pada perangkat. Secara default, aplikasi mengunduh model bahasa untuk pertama kalinya melalui Wi-Fi. Setelah itu terjemahan tersedia secara offline. Anda dapat kembali ke teks asli atau menampilkan kedua versi. Di bagian **Penyimpanan**, Anda dapat menghapus terjemahan yang disimpan dan model bahasa yang diunduh secara terpisah. Jika koneksi internet tersedia, terjemahan online digunakan.
 
 ### Pembaruan dan notifikasi
 
 - Perbarui feed secara manual, berdasarkan jadwal, pada interval teratur, atau saat membuka aplikasi jika interval yang ditentukan telah berlalu.
 - Pilih Wi-Fi, data seluler, atau kedua jenis koneksi untuk pembaruan di latar belakang.
 - Aktifkan notifikasi hanya untuk langganan yang diperlukan.
-- Jika suatu sumber gagal diperbarui, mungkin ada pembatasan dari penyedia layanan internet Anda.
+- Pembaruan paralel.
+- Jika suatu sumber tidak diperbarui, berarti ada pembatasan dari penyedia.
 
 ## Data dan cadangan
 
-RSSrd menyimpan pustaka Anda secara lokal. Saat memperbarui, aplikasi terhubung ke situs web pilihan dan server gambar. Pengunduhan model bahasa memerlukan akses ke layanan Google.
+RSSrd menyimpan pustaka Anda secara lokal dalam basis data SQLite. Artikel tersimpan, gambar, terjemahan, markah, dan riwayat membaca tersedia secara offline.
 
 | Yang perlu dicadangkan | Lokasi |
 | --- | --- |
-| Langganan dan folder dalam format OPML | Sumber |
-| Pengaturan aplikasi | Pengaturan → Cadangan pengaturan |
-| Artikel, langganan, penanda, dan riwayat membaca | Penyimpanan → Ekspor konten |
-| Cadangan harian | Pengaturan → Cadangan harian |
+| Langganan dan folder dalam format OPML | Penyimpanan → OPML |
+| Pengaturan aplikasi | Penyimpanan → Pengaturan |
+| Artikel, langganan, penanda, dan riwayat membaca | Penyimpanan → Konten |
+| Cadangan harian | Penyimpanan → Cadangan harian |
 
 Sebelum menginstal ulang aplikasi, ekspor pengaturan dan konten ke folder di luar aplikasi. Impor menggantikan data terkait yang sudah ada. OPML cocok untuk memindahkan langganan, tetapi tidak berisi artikel itu sendiri. Anda perlu mengunduh ulang model bahasa.
 
@@ -99,18 +105,100 @@ Di **Penyimpanan**, Anda dapat memeriksa ruang yang digunakan konten yang sudah 
 
 ## Batasan
 
-- Kanal Telegram harus bersifat publik. Kanal pribadi dan masuk menggunakan akun tidak didukung.
+- Kanal Telegram harus memiliki pratinjau publik yang dapat diakses. Kanal privat dan autentikasi melalui akun Telegram tidak didukung.
 - Untuk situs web tanpa RSS dan pemantauan perubahan halaman, RSSrd memproses HTML yang dikembalikan server. Konten yang hanya muncul setelah JavaScript dijalankan mungkin tidak tersedia.
-- Pemantauan perubahan halaman mendukung pemilih CSS sederhana. Penghitung, jam, dan blok iklan dapat memicu pembaruan yang tidak perlu. Batasi area yang dipantau pada elemen yang relevan.
-- RSSrd mengambil hingga 60 entri dari satu feed per permintaan.
+- Kelengkapan artikel yang diunduh bergantung pada ketersediaan konten asli dan pembatasan penerbit.
+- Saat pertama kali menambahkan sumber RSS atau Atom, aplikasi mengunduh hingga 60 artikel. Pembaruan berikutnya mendukung paginasi jika sumber menyediakan tautan yang sesuai.
+- Ketersediaan setiap sumber bergantung pada koneksi internet, pembatasan regional, dan pengaturan VPN.
+- Terjemahan offline memerlukan pengunduhan model bahasa terlebih dahulu.
+- Android dapat menunda pembaruan latar belakang dan pencadangan untuk menghemat daya baterai.
+- Versi sistem operasi minimum yang didukung adalah Android 8.0.
+
+## Yang baru dalam versi 1.0.31 dibandingkan dengan 1.0.1
+
+### Antarmuka dan membaca
+
+- Antarmuka Android native dalam Kotlin.
+- Penghapusan sepenuhnya WebView dan antarmuka JavaScript.
+- Penampil artikel yang didesain ulang.
+- Animasi perpindahan antarartikel yang mulus.
+- Tampilan judul, paragraf, daftar, kutipan, tabel, dan kode sumber yang lebih baik.
+- Memperbesar atau memperkecil gambar dengan gestur.
+- Menyimpan gambar asli untuk dilihat secara offline.
+- Penyesuaian ukuran font judul dan isi artikel secara sinkron.
+- Mekanisme yang lebih baik untuk menandai artikel sudah dibaca.
+- Bagian Sumber, Pengaturan, dan Penyimpanan yang didesain ulang.
+
+### Kinerja
+
+- Startup dingin aplikasi yang jauh lebih cepat.
+- Pemuatan kartu feed per halaman.
+- Penggunaan RecyclerView untuk menampilkan artikel.
+- Penggunaan RAM dan memori grafis yang dioptimalkan.
+- Inisialisasi komponen yang ditunda.
+- Pengoptimalan cache dan dekode gambar.
+- Beban thread utama aplikasi yang berkurang.
+
+### Jaringan
+
+- Pembaruan sumber secara paralel.
+- Batas waktu jaringan adaptif.
+- Pengoperasian yang lebih baik saat menggunakan VPN.
+- Penanganan kesalahan TLS sementara.
+- Pembatasan percobaan ulang koneksi yang tidak efektif.
+- Dukungan paginasi RSS dan Atom.
+- Penanganan kanal Telegram publik yang lebih baik.
+- Peningkatan ukuran maksimum teks yang diunduh.
+- Pengurangan unduhan berulang dan lalu lintas internet.
+
+### Penyimpanan data
+
+- Peralihan ke penyimpanan pustaka lokal dalam SQLite.
+- Pencarian teks lengkap pada artikel tersimpan.
+- Pembacaan dan penulisan data yang dioptimalkan.
+- Deduplikasi gambar.
+- Unduhan gambar di latar belakang untuk membaca offline.
+- Impor dan ekspor pustaka besar secara streaming.
+- Perlindungan data yang lebih baik saat memperbarui aplikasi.
+- Perlindungan terhadap penghapusan artikel secara massal.
+- Pratinjau pembersihan otomatis.
+- Grafik penggunaan penyimpanan yang mencakup gambar.
+- Pencadangan harian yang lebih baik.
+
+### Terjemahan
+
+- Deteksi bahasa artikel yang dioptimalkan.
+- Cache terjemahan yang lebih baik.
+- Penggunaan Google ML Kit yang dioptimalkan.
+- Dukungan penerjemah online tambahan.
+- Kemampuan terjemahan offline tetap tersedia.
+
+### Ukuran aplikasi
+
+- Pengoptimalan kode menggunakan R8.
+- Penghapusan sumber daya yang tidak digunakan.
+- Kompresi pustaka native.
+- Dukungan file instalasi terpisah untuk ARM64, ARM32, x86, dan x86_64.
+- File instalasi universal tetap tersedia.
+
+### Stabilitas dan diagnostik
+
+- Diagnostik koneksi jaringan yang diperluas.
+- Pengukuran kecepatan startup aplikasi dan pembukaan artikel.
+- Pemantauan penggunaan RAM dan memori grafis.
+- Pengukuran kelancaran antarmuka dan animasi.
+- Penghitungan lalu lintas feed, teks, dan gambar secara terpisah.
+- Pengujian beban pustaka besar.
+- Verifikasi migrasi data dan pemulihan cadangan.
+- Pengujian kompatibilitas otomatis dengan Android 8 dan Android 15.
 
 ## Verifikasi APK
 
-Pada 20 Desember 2026, tidak satu pun dari 67 mesin menandai file tersebut sebagai berbahaya (0/67).
+Pada 27 Desember 2026, tidak satu pun dari 65 mesin menandai file tersebut sebagai berbahaya (0/65).
 
-- [VirusTotal – 0/67](https://www.virustotal.com/gui/file/d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a?nocache=1)
-- APK: `RSSrd v1.0.1.apk` · 71.053.011 byte
-- SHA-256: `d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a`
+- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
+- APK: `RSSrd v1.0.31.apk` · 30.921.651 byte
+- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
 
 
 ## Yang baru

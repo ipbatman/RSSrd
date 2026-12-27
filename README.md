@@ -2,7 +2,9 @@
 
 **English** · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Português](docs/README.pt.md) · [Nederlands](docs/README.nl.md) · [Polski](docs/README.pl.md) · [Русский](docs/README.ru.md) · [Українська](docs/README.uk.md) · [Türkçe](docs/README.tr.md) · [العربية](docs/README.ar.md) · [فارسی](docs/README.fa.md) · [עברית](docs/README.he.md) · [हिन्दी](docs/README.hi.md) · [Bahasa Indonesia](docs/README.id.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [ไทย](docs/README.th.md) · [Tiếng Việt](docs/README.vi.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md)
 
-**RSSrd 1.0.1** is a news reader and an all-in-one information hub. Bring your subscriptions together in a single feed, download articles with images, and read them offline. RSSrd requires neither an account nor a self-hosted server.
+**RSSrd 1.0.31** is a news reader and an all-in-one information hub. Bring your subscriptions together in a single feed, download articles with images, and read them offline. RSSrd requires neither an account nor a self-hosted server.
+
+The app uses a native Android interface and supports offline machine translation, local data storage, and automatic backups. RSSrd requires neither registration nor a self-hosted server.
 
 ## Quick start
 
@@ -13,6 +15,7 @@
     3. Website without RSS
     4. Page change monitoring
     5. Google News
+    6. Public Telegram channels
 3. Enter the website, feed, or channel address. Optionally, specify a name and folder.
 4. Choose whether to download full article text, images, and translations. Save the subscription.
 5. Return to the feed and tap the refresh button. The **All** tab displays articles from all enabled sources. Tap a source icon to open its individual feed.
@@ -62,6 +65,8 @@ To track a product price, you can specify `#price` or `.product .price` if the w
 - Swipe between articles. When reopening an article, resume reading from your saved position.
 - Customize font size, text alignment, theme, and accent color. The interface supports 21 languages (English, German, Spanish, French, Italian, Portuguese, Dutch, Polish, Ukrainian, Turkish, Arabic, Russian, Persian, Hebrew, Hindi, Indonesian, Japanese, Korean, Thai, Vietnamese, and Chinese) and 22 localization variants, including Simplified and Traditional Chinese.
 - Use bookmarks and reading history, and open original articles in your browser.
+- Native article viewer.
+- Full-screen image viewing.
 
 ### Offline reading
 
@@ -73,25 +78,26 @@ To save an individual article without subscribing to a source, open it in your b
 
 Under **Settings → Translation**, select your target language and when translation should begin. Three modes are available: on demand, on opening, and on download. You can choose a separate translation mode for each subscription.
 
-RSSrd uses Google ML Kit for language detection and on-device translation. By default, it downloads language models for the first time over Wi-Fi. Translation is then available offline. You can switch back to the original or display both versions. In the **Storage** section, you can delete saved translations and downloaded language models separately.
+RSSrd uses Google ML Kit for language detection and on-device translation. By default, it downloads language models for the first time over Wi-Fi. Translation is then available offline. You can switch back to the original or display both versions. In the **Storage** section, you can delete saved translations and downloaded language models separately. When an internet connection is available, online translation is used.
 
 ### Updates and notifications
 
 - Refresh the feed manually, on a schedule, at regular intervals, or when opening the app if the specified interval has elapsed.
 - Choose Wi-Fi, mobile data, or both connection types for background updates.
 - Enable notifications only for the subscriptions you need.
-- If a source fails to update, there may be restrictions imposed by your internet service provider.
+- Parallel updates.
+- If a source fails to update, there are some restrictions imposed by the provider.
 
 ## Data and backups
 
-RSSrd stores your library locally. When refreshing, the app connects to the selected websites and image servers. Downloading language models requires access to Google services.
+RSSrd stores your library locally in an SQLite database. Saved articles, images, translations, bookmarks, and reading history are available offline.
 
 | What to back up | Where to find it |
 | --- | --- |
-| Subscriptions and folders in OPML format | Sources |
-| App settings | Settings → Settings backup |
-| Articles, subscriptions, bookmarks, and reading history | Storage → Export content |
-| Daily backup | Settings → Daily backup |
+| Subscriptions and folders in OPML format | Storage → OPML |
+| App settings | Storage → Settings |
+| Articles, subscriptions, bookmarks, and reading history | Storage → Content |
+| Daily backup | Storage → Daily backup |
 
 Before reinstalling the app, export your settings and content to a folder outside the app. Importing replaces the corresponding existing data. OPML is suitable for transferring subscriptions but does not contain the articles themselves. You will need to download language models again.
 
@@ -99,18 +105,100 @@ In **Storage**, you can check how much space read and unread content occupies, c
 
 ## Limitations
 
-- Telegram channels must be public. Private channels and account-based sign-in are not supported.
+- Telegram channels must have an accessible public preview. Private channels and Telegram account authentication are not supported.
 - For websites without RSS and page change monitoring, RSSrd processes the HTML returned by the server. Content that appears only after JavaScript execution may be unavailable.
-- Page change monitoring supports simple CSS selectors. Counters, clocks, and advertising blocks may trigger unnecessary updates. Narrow the monitored area to the relevant element.
-- RSSrd retrieves up to 60 entries from a single feed per request.
+- The completeness of downloaded articles depends on the availability of original content and publisher restrictions.
+- When first adding an RSS or Atom source, the app downloads up to 60 articles. Subsequent updates support pagination if the source provides the corresponding links.
+- The availability of individual sources depends on internet connectivity, regional restrictions, and VPN settings.
+- Offline translation requires downloading language models in advance.
+- Android may postpone background updates and backups to conserve battery power.
+- The minimum supported operating system version is Android 8.0.
+
+## What's new in version 1.0.31 compared to 1.0.1
+
+### Interface and reading
+
+- Native Android interface in Kotlin.
+- Complete removal of WebView and the JavaScript interface.
+- Redesigned article viewer.
+- Smooth article navigation animations.
+- Improved rendering of headings, paragraphs, lists, quotes, tables, and source code.
+- Gesture-based image zooming.
+- Saving original images for offline viewing.
+- Synchronized font size adjustment for article headings and body text.
+- Improved mechanisms for marking articles as read.
+- Redesigned Sources, Settings, and Storage sections.
+
+### Performance
+
+- Significantly faster cold app startup.
+- Paginated loading of feed cards.
+- Use of RecyclerView to display articles.
+- Optimized RAM and graphics memory usage.
+- Deferred component initialization.
+- Optimized image caching and decoding.
+- Reduced workload on the app's main thread.
+
+### Networking
+
+- Parallel source updates.
+- Adaptive network timeouts.
+- Improved operation when using a VPN.
+- Handling of temporary TLS errors.
+- Limiting ineffective connection retries.
+- RSS and Atom pagination support.
+- Improved handling of public Telegram channels.
+- Increased maximum size of downloaded texts.
+- Reduced repeated downloads and internet traffic.
+
+### Data storage
+
+- Transition to local library storage in SQLite.
+- Full-text search of saved articles.
+- Optimized data reading and writing.
+- Image deduplication.
+- Background image downloads for offline reading.
+- Streaming import and export of large libraries.
+- Improved data protection during app updates.
+- Protection against mass article deletion.
+- Preview of automatic cleanup.
+- Storage usage chart that includes images.
+- Improved daily backups.
+
+### Translation
+
+- Optimized article language detection.
+- Improved translation caching.
+- Optimized use of Google ML Kit.
+- Support for an additional online translator.
+- Retained offline translation capability.
+
+### App size
+
+- Code optimization using R8.
+- Removal of unused resources.
+- Compression of native libraries.
+- Support for separate installation files for ARM64, ARM32, x86, and x86_64.
+- Retained universal installation file.
+
+### Stability and diagnostics
+
+- Extended network connection diagnostics.
+- Measurement of app startup and article opening speeds.
+- Monitoring of RAM and graphics memory usage.
+- Measurement of interface and animation smoothness.
+- Separate traffic accounting for feeds, texts, and images.
+- Load testing of large libraries.
+- Verification of data migration and backup restoration.
+- Automated compatibility testing with Android 8 and Android 15.
 
 ## APK verification
 
-On 20 December 2026, none of 67 engines flagged the file as malicious (0/67).
+On 27 December 2026, none of 65 engines flagged the file as malicious (0/65).
 
-- [VirusTotal – 0/67](https://www.virustotal.com/gui/file/d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a?nocache=1)
-- APK: `RSSrd v1.0.1.apk` · 71,053,011 bytes
-- SHA-256: `d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a`
+- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
+- APK: `RSSrd v1.0.31.apk` · 30,921,651 bytes
+- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
 
 
 ## What's new

@@ -2,7 +2,9 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português** · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.1** é um leitor de notícias e uma central de informações completa. Reúna suas assinaturas em um único feed, baixe artigos com imagens e leia-os offline. O RSSrd não exige uma conta nem um servidor próprio.
+**RSSrd 1.0.31** é um leitor de notícias e uma central de informações completa. Reúna suas assinaturas em um único feed, baixe artigos com imagens e leia-os offline. O RSSrd não exige uma conta nem um servidor próprio.
+
+O aplicativo utiliza uma interface nativa do Android e oferece tradução automática offline, armazenamento local de dados e backups automáticos. O RSSrd não exige cadastro nem servidor próprio.
 
 ## Início rápido
 
@@ -13,6 +15,7 @@
     3. Site sem RSS
     4. Monitoramento de alterações da página
     5. Google News
+    6. Canais públicos do Telegram
 3. Insira o endereço do site, feed ou canal. Opcionalmente, especifique um nome e uma pasta.
 4. Escolha se deseja baixar o texto completo dos artigos, imagens e traduções. Salve a assinatura.
 5. Volte ao feed e toque no botão de atualização. A aba **Todos** exibe artigos de todas as fontes ativadas. Toque no ícone de uma fonte para abrir seu feed individual.
@@ -62,6 +65,8 @@ Para acompanhar o preço de um produto, você pode especificar `#price` ou `.pro
 - Deslize para alternar entre artigos. Ao reabrir um artigo, retome a leitura na posição salva.
 - Personalize o tamanho da fonte, o alinhamento do texto, o tema e a cor de destaque. A interface oferece suporte a 21 idiomas (inglês, alemão, espanhol, francês, italiano, português, neerlandês, polonês, ucraniano, turco, árabe, russo, persa, hebraico, hindi, indonésio, japonês, coreano, tailandês, vietnamita e chinês) e 22 variantes de localização, incluindo chinês simplificado e tradicional.
 - Use os favoritos e o histórico de leitura e abra os artigos originais no navegador.
+- Visualizador nativo de artigos.
+- Visualização de imagens em tela cheia.
 
 ### Leitura offline
 
@@ -73,25 +78,26 @@ Para salvar um artigo individual sem assinar uma fonte, abra-o no navegador e se
 
 Em **Configurações → Tradução**, selecione o idioma de destino e quando a tradução deve começar. Há três modos disponíveis: sob demanda, ao abrir e ao baixar. Você pode escolher um modo de tradução separado para cada assinatura.
 
-O RSSrd usa o Google ML Kit para detecção de idioma e tradução no dispositivo. Por padrão, baixa os modelos de idioma pela primeira vez via Wi-Fi. Depois disso, a tradução fica disponível offline. Você pode voltar ao original ou exibir ambas as versões. Na seção **Armazenamento**, você pode excluir separadamente as traduções salvas e os modelos de idioma baixados.
+O RSSrd usa o Google ML Kit para detecção de idioma e tradução no dispositivo. Por padrão, baixa os modelos de idioma pela primeira vez via Wi-Fi. Depois disso, a tradução fica disponível offline. Você pode voltar ao original ou exibir ambas as versões. Na seção **Armazenamento**, você pode excluir separadamente as traduções salvas e os modelos de idioma baixados. Quando há conexão à Internet, é utilizada a tradução online.
 
 ### Atualizações e notificações
 
 - Atualize o feed manualmente, conforme um agendamento, em intervalos regulares ou ao abrir o aplicativo se o intervalo especificado tiver decorrido.
 - Escolha Wi-Fi, dados móveis ou ambos os tipos de conexão para atualizações em segundo plano.
 - Ative as notificações apenas para as assinaturas necessárias.
-- Se uma fonte não for atualizada, pode haver restrições impostas pelo seu provedor de Internet.
+- Atualizações em paralelo.
+- Se uma fonte não for atualizada, há restrições impostas pelo provedor.
 
 ## Dados e backups
 
-O RSSrd armazena sua biblioteca localmente. Ao atualizar, o aplicativo se conecta aos sites e servidores de imagens selecionados. O download de modelos de idioma requer acesso aos serviços do Google.
+O RSSrd armazena sua biblioteca localmente em um banco de dados SQLite. Artigos salvos, imagens, traduções, favoritos e histórico de leitura ficam disponíveis offline.
 
 | O que incluir no backup | Onde encontrar |
 | --- | --- |
-| Assinaturas e pastas no formato OPML | Fontes |
-| Configurações do aplicativo | Configurações → Backup das configurações |
-| Artigos, assinaturas, favoritos e histórico de leitura | Armazenamento → Exportar conteúdo |
-| Backup diário | Configurações → Backup diário |
+| Assinaturas e pastas no formato OPML | Armazenamento → OPML |
+| Configurações do aplicativo | Armazenamento → Configurações |
+| Artigos, assinaturas, favoritos e histórico de leitura | Armazenamento → Conteúdo |
+| Backup diário | Armazenamento → Backup diário |
 
 Antes de reinstalar o aplicativo, exporte suas configurações e conteúdo para uma pasta fora do aplicativo. A importação substitui os dados existentes correspondentes. O OPML é adequado para transferir assinaturas, mas não contém os artigos em si. Você precisará baixar os modelos de idioma novamente.
 
@@ -99,18 +105,100 @@ Em **Armazenamento**, você pode verificar o espaço ocupado pelo conteúdo lido
 
 ## Limitações
 
-- Os canais do Telegram devem ser públicos. Canais privados e login por conta não são compatíveis.
+- Os canais do Telegram devem ter uma prévia pública acessível. Canais privados e autenticação por conta do Telegram não são compatíveis.
 - Para sites sem RSS e monitoramento de alterações da página, o RSSrd processa o HTML retornado pelo servidor. O conteúdo que aparece somente após a execução de JavaScript pode estar indisponível.
-- O monitoramento de alterações da página aceita seletores CSS simples. Contadores, relógios e blocos de anúncios podem provocar atualizações desnecessárias. Restrinja a área monitorada ao elemento relevante.
-- O RSSrd recupera até 60 entradas de um único feed por solicitação.
+- A integridade dos artigos baixados depende da disponibilidade do conteúdo original e das restrições do editor.
+- Ao adicionar pela primeira vez uma fonte RSS ou Atom, o aplicativo baixa até 60 artigos. As atualizações posteriores oferecem suporte à paginação se a fonte fornecer os links correspondentes.
+- A disponibilidade de cada fonte depende da conexão à Internet, das restrições regionais e das configurações de VPN.
+- A tradução offline exige o download prévio dos modelos de idioma.
+- O Android pode adiar atualizações em segundo plano e backups para economizar bateria.
+- A versão mínima do sistema operacional compatível é Android 8.0.
+
+## Novidades da versão 1.0.31 em relação à 1.0.1
+
+### Interface e leitura
+
+- Interface nativa do Android em Kotlin.
+- Remoção completa do WebView e da interface JavaScript.
+- Visualizador de artigos reformulado.
+- Animações suaves ao navegar entre artigos.
+- Melhor renderização de títulos, parágrafos, listas, citações, tabelas e código-fonte.
+- Zoom de imagens por gestos.
+- Salvamento das imagens originais para visualização offline.
+- Ajuste sincronizado do tamanho da fonte dos títulos e do corpo dos artigos.
+- Mecanismos aprimorados para marcar artigos como lidos.
+- Seções Fontes, Configurações e Armazenamento reformuladas.
+
+### Desempenho
+
+- Inicialização a frio do aplicativo significativamente mais rápida.
+- Carregamento paginado dos cartões do feed.
+- Uso do RecyclerView para exibir artigos.
+- Uso otimizado da RAM e da memória gráfica.
+- Inicialização adiada de componentes.
+- Cache e decodificação de imagens otimizados.
+- Menor carga na thread principal do aplicativo.
+
+### Rede
+
+- Atualização paralela das fontes.
+- Tempos limite de rede adaptativos.
+- Melhor funcionamento ao utilizar VPN.
+- Tratamento de erros temporários de TLS.
+- Limitação de novas tentativas de conexão ineficazes.
+- Suporte à paginação RSS e Atom.
+- Melhor tratamento dos canais públicos do Telegram.
+- Aumento do tamanho máximo dos textos baixados.
+- Redução de downloads repetidos e do tráfego de Internet.
+
+### Armazenamento de dados
+
+- Transição para o armazenamento local da biblioteca em SQLite.
+- Pesquisa de texto completo nos artigos salvos.
+- Leitura e gravação de dados otimizadas.
+- Deduplicação de imagens.
+- Download de imagens em segundo plano para leitura offline.
+- Importação e exportação por streaming de bibliotecas grandes.
+- Maior proteção de dados durante atualizações do aplicativo.
+- Proteção contra exclusão em massa de artigos.
+- Prévia da limpeza automática.
+- Gráfico de uso do armazenamento incluindo imagens.
+- Backups diários aprimorados.
+
+### Tradução
+
+- Detecção otimizada do idioma dos artigos.
+- Cache de traduções aprimorado.
+- Uso otimizado do Google ML Kit.
+- Suporte a um tradutor online adicional.
+- Manutenção da capacidade de tradução offline.
+
+### Tamanho do aplicativo
+
+- Otimização de código com R8.
+- Remoção de recursos não utilizados.
+- Compressão de bibliotecas nativas.
+- Suporte a arquivos de instalação separados para ARM64, ARM32, x86 e x86_64.
+- Manutenção do arquivo de instalação universal.
+
+### Estabilidade e diagnóstico
+
+- Diagnóstico ampliado das conexões de rede.
+- Medição da velocidade de inicialização do aplicativo e abertura de artigos.
+- Monitoramento do uso de RAM e memória gráfica.
+- Medição da fluidez da interface e das animações.
+- Contabilização separada do tráfego de feeds, textos e imagens.
+- Testes de carga com bibliotecas grandes.
+- Verificação da migração de dados e restauração de backups.
+- Testes automatizados de compatibilidade com Android 8 e Android 15.
 
 ## Verificação do APK
 
-Em 20 de dezembro de 2026, nenhum dos 67 mecanismos sinalizou o arquivo como malicioso (0/67).
+Em 27 de dezembro de 2026, nenhum dos 65 mecanismos sinalizou o arquivo como malicioso (0/65).
 
-- [VirusTotal – 0/67](https://www.virustotal.com/gui/file/d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a?nocache=1)
-- APK: `RSSrd v1.0.1.apk` · 71.053.011 bytes
-- SHA-256: `d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a`
+- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
+- APK: `RSSrd v1.0.31.apk` · 30.921.651 bytes
+- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
 
 
 ## Novidades

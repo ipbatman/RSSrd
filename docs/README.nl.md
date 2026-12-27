@@ -2,7 +2,9 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · **Nederlands** · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.1** is een nieuwslezer en een alles-in-één informatiecentrum. Breng uw abonnementen samen in één feed, download artikelen met afbeeldingen en lees ze offline. RSSrd vereist geen account of eigen server.
+**RSSrd 1.0.31** is een nieuwslezer en een alles-in-één informatiecentrum. Breng uw abonnementen samen in één feed, download artikelen met afbeeldingen en lees ze offline. RSSrd vereist geen account of eigen server.
+
+De app gebruikt een native Android-interface en ondersteunt offline machinevertaling, lokale gegevensopslag en automatische back-ups. RSSrd vereist geen registratie of eigen server.
 
 ## Snel aan de slag
 
@@ -13,6 +15,7 @@
     3. Website zonder RSS
     4. Paginawijzigingen volgen
     5. Google News
+    6. Openbare Telegram-kanalen
 3. Voer het adres van de website, feed of het kanaal in. Geef desgewenst een naam en map op.
 4. Kies of u de volledige artikeltekst, afbeeldingen en vertalingen wilt downloaden. Sla het abonnement op.
 5. Ga terug naar de feed en tik op de vernieuwingsknop. Het tabblad **Alles** toont artikelen van alle ingeschakelde bronnen. Tik op een bronpictogram om de afzonderlijke feed te openen.
@@ -62,6 +65,8 @@ Om een productprijs te volgen, kunt u `#price` of `.product .price` opgeven als 
 - Veeg om tussen artikelen te wisselen. Ga bij het opnieuw openen van een artikel verder vanaf de opgeslagen leespositie.
 - Pas lettergrootte, tekstuitlijning, thema en accentkleur aan. De interface ondersteunt 21 talen (Engels, Duits, Spaans, Frans, Italiaans, Portugees, Nederlands, Pools, Oekraïens, Turks, Arabisch, Russisch, Perzisch, Hebreeuws, Hindi, Indonesisch, Japans, Koreaans, Thais, Vietnamees en Chinees) en 22 lokalisatievarianten, waaronder vereenvoudigd en traditioneel Chinees.
 - Gebruik bladwijzers en leesgeschiedenis en open de oorspronkelijke artikelen in uw browser.
+- Native artikelweergave.
+- Afbeeldingen op volledig scherm bekijken.
 
 ### Offline lezen
 
@@ -73,25 +78,26 @@ Om een afzonderlijk artikel op te slaan zonder abonnement op een bron, opent u h
 
 Selecteer onder **Instellingen → Vertaling** uw doeltaal en wanneer de vertaling moet beginnen. Er zijn drie modi: op verzoek, bij openen en bij downloaden. U kunt per abonnement een afzonderlijke vertaalmodus kiezen.
 
-RSSrd gebruikt Google ML Kit voor taaldetectie en vertaling op het apparaat. Standaard downloadt de app taalmodellen de eerste keer via wifi. Daarna is vertaling offline beschikbaar. U kunt terugkeren naar het origineel of beide versies weergeven. In het gedeelte **Opslag** kunt u opgeslagen vertalingen en gedownloade taalmodellen afzonderlijk verwijderen.
+RSSrd gebruikt Google ML Kit voor taaldetectie en vertaling op het apparaat. Standaard downloadt de app taalmodellen de eerste keer via wifi. Daarna is vertaling offline beschikbaar. U kunt terugkeren naar het origineel of beide versies weergeven. In het gedeelte **Opslag** kunt u opgeslagen vertalingen en gedownloade taalmodellen afzonderlijk verwijderen. Wanneer een internetverbinding beschikbaar is, wordt online vertaling gebruikt.
 
 ### Updates en meldingen
 
 - Vernieuw de feed handmatig, volgens een schema, met regelmatige tussenpozen of bij het openen van de app als het opgegeven interval is verstreken.
 - Kies wifi, mobiele data of beide verbindingstypen voor updates op de achtergrond.
 - Schakel meldingen alleen in voor de abonnementen waarvoor u ze nodig hebt.
-- Als een bron niet wordt bijgewerkt, kan uw internetprovider beperkingen hebben opgelegd.
+- Parallelle updates.
+- Als een bron niet wordt bijgewerkt, zijn er beperkingen van de provider.
 
 ## Gegevens en back-ups
 
-RSSrd slaat uw bibliotheek lokaal op. Bij het vernieuwen maakt de app verbinding met de geselecteerde websites en afbeeldingsservers. Voor het downloaden van taalmodellen is toegang tot Google-services vereist.
+RSSrd slaat uw bibliotheek lokaal op in een SQLite-database. Opgeslagen artikelen, afbeeldingen, vertalingen, bladwijzers en leesgeschiedenis zijn offline beschikbaar.
 
 | Wat bewaren in een back-up | Waar te vinden |
 | --- | --- |
-| Abonnementen en mappen in OPML-formaat | Bronnen |
-| App-instellingen | Instellingen → Back-up van instellingen |
-| Artikelen, abonnementen, bladwijzers en leesgeschiedenis | Opslag → Inhoud exporteren |
-| Dagelijkse back-up | Instellingen → Dagelijkse back-up |
+| Abonnementen en mappen in OPML-formaat | Opslag → OPML |
+| App-instellingen | Opslag → Instellingen |
+| Artikelen, abonnementen, bladwijzers en leesgeschiedenis | Opslag → Inhoud |
+| Dagelijkse back-up | Opslag → Dagelijkse back-up |
 
 Exporteer uw instellingen en inhoud naar een map buiten de app voordat u de app opnieuw installeert. Bij het importeren worden de overeenkomstige bestaande gegevens vervangen. OPML is geschikt voor het overzetten van abonnementen, maar bevat niet de artikelen zelf. U moet de taalmodellen opnieuw downloaden.
 
@@ -99,18 +105,100 @@ Onder **Opslag** kunt u controleren hoeveel ruimte gelezen en ongelezen inhoud i
 
 ## Beperkingen
 
-- Telegram-kanalen moeten openbaar zijn. Besloten kanalen en aanmelden met een account worden niet ondersteund.
+- Telegram-kanalen moeten een toegankelijke openbare voorbeeldweergave hebben. Privékanalen en aanmelding met een Telegram-account worden niet ondersteund.
 - Voor websites zonder RSS en het volgen van paginawijzigingen verwerkt RSSrd de HTML die de server terugstuurt. Inhoud die pas na het uitvoeren van JavaScript verschijnt, is mogelijk niet beschikbaar.
-- Het volgen van paginawijzigingen ondersteunt eenvoudige CSS-selectors. Tellers, klokken en advertentieblokken kunnen onnodige updates veroorzaken. Beperk het bewaakte gebied tot het relevante element.
-- RSSrd haalt per verzoek maximaal 60 items uit één feed op.
+- De volledigheid van gedownloade artikelen hangt af van de beschikbaarheid van de oorspronkelijke inhoud en de beperkingen van de uitgever.
+- Wanneer u voor het eerst een RSS- of Atom-bron toevoegt, downloadt de app maximaal 60 artikelen. Latere updates ondersteunen paginering als de bron de bijbehorende links aanbiedt.
+- De beschikbaarheid van afzonderlijke bronnen hangt af van de internetverbinding, regionale beperkingen en VPN-instellingen.
+- Voor offline vertaling moeten taalmodellen vooraf worden gedownload.
+- Android kan updates op de achtergrond en back-ups uitstellen om de batterij te sparen.
+- De minimaal ondersteunde versie van het besturingssysteem is Android 8.0.
+
+## Nieuw in versie 1.0.31 ten opzichte van 1.0.1
+
+### Interface en lezen
+
+- Native Android-interface in Kotlin.
+- Volledige verwijdering van WebView en de JavaScript-interface.
+- Vernieuwde artikelweergave.
+- Vloeiende animaties bij het wisselen tussen artikelen.
+- Verbeterde weergave van koppen, alinea’s, lijsten, citaten, tabellen en broncode.
+- Inzoomen op afbeeldingen met gebaren.
+- Originele afbeeldingen opslaan voor offline weergave.
+- Gesynchroniseerde aanpassing van de lettergrootte van artikelkoppen en hoofdtekst.
+- Verbeterde mechanismen om artikelen als gelezen te markeren.
+- Vernieuwde onderdelen Bronnen, Instellingen en Opslag.
+
+### Prestaties
+
+- Aanzienlijk snellere koude start van de app.
+- Laden van feedkaarten per pagina.
+- Gebruik van RecyclerView voor het weergeven van artikelen.
+- Geoptimaliseerd gebruik van RAM en grafisch geheugen.
+- Uitgestelde initialisatie van onderdelen.
+- Geoptimaliseerde caching en decodering van afbeeldingen.
+- Minder belasting van de hoofdthread van de app.
+
+### Netwerk
+
+- Parallel bijwerken van bronnen.
+- Adaptieve netwerktime-outs.
+- Verbeterde werking bij gebruik van een VPN.
+- Afhandeling van tijdelijke TLS-fouten.
+- Beperking van ineffectieve verbindingspogingen.
+- Ondersteuning voor paginering van RSS en Atom.
+- Verbeterde verwerking van openbare Telegram-kanalen.
+- Grotere maximale omvang van gedownloade teksten.
+- Minder herhaalde downloads en internetverkeer.
+
+### Gegevensopslag
+
+- Overgang naar lokale bibliotheekopslag in SQLite.
+- Volledige tekst doorzoeken in opgeslagen artikelen.
+- Geoptimaliseerd lezen en schrijven van gegevens.
+- Deduplicatie van afbeeldingen.
+- Afbeeldingen downloaden op de achtergrond voor offline lezen.
+- Streamingimport en -export van grote bibliotheken.
+- Verbeterde gegevensbescherming tijdens app-updates.
+- Bescherming tegen massale verwijdering van artikelen.
+- Voorbeeldweergave van automatische opschoning.
+- Diagram van het opslaggebruik inclusief afbeeldingen.
+- Verbeterde dagelijkse back-ups.
+
+### Vertaling
+
+- Geoptimaliseerde taaldetectie van artikelen.
+- Verbeterde caching van vertalingen.
+- Geoptimaliseerd gebruik van Google ML Kit.
+- Ondersteuning voor een extra online vertaler.
+- Behoud van offline vertaling.
+
+### App-grootte
+
+- Codeoptimalisatie met R8.
+- Verwijdering van ongebruikte bronnen.
+- Compressie van native bibliotheken.
+- Ondersteuning voor afzonderlijke installatiebestanden voor ARM64, ARM32, x86 en x86_64.
+- Behoud van het universele installatiebestand.
+
+### Stabiliteit en diagnostiek
+
+- Uitgebreide diagnostiek van netwerkverbindingen.
+- Meting van de opstartsnelheid en snelheid van het openen van artikelen.
+- Monitoring van RAM- en grafisch geheugengebruik.
+- Meting van de vloeiendheid van interface en animaties.
+- Afzonderlijke registratie van dataverkeer voor feeds, teksten en afbeeldingen.
+- Belastingtests van grote bibliotheken.
+- Controle van gegevensmigratie en herstel van back-ups.
+- Geautomatiseerde compatibiliteitstests met Android 8 en Android 15.
 
 ## APK-verificatie
 
-Op 20 december 2026 merkte geen van de 67 engines het bestand als schadelijk aan (0/67).
+Op 27 december 2026 merkte geen van de 65 engines het bestand als schadelijk aan (0/65).
 
-- [VirusTotal – 0/67](https://www.virustotal.com/gui/file/d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a?nocache=1)
-- APK: `RSSrd v1.0.1.apk` · 71.053.011 bytes
-- SHA-256: `d28fbe5f337a09344f691375c60fd35eb85ad56f6d7cfbfdce0d92d411b15c3a`
+- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
+- APK: `RSSrd v1.0.31.apk` · 30.921.651 bytes
+- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
 
 
 ## Wat is er nieuw
