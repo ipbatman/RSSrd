@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano** · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** è un lettore di notizie e un centro di informazioni tutto in uno. Riunisci gli abbonamenti in un unico feed, scarica articoli con immagini e leggili offline. RSSrd non richiede né un account né un server proprio.
+**RSSrd 1.1.1** è un lettore di notizie e un centro di informazioni tutto in uno. Riunisci gli abbonamenti in un unico feed, scarica articoli con immagini e leggili offline. RSSrd non richiede né un account né un server proprio.
 
 L’app usa un’interfaccia Android nativa e supporta la traduzione automatica offline, l’archiviazione locale dei dati e i backup automatici. RSSrd non richiede registrazione né un server proprio.
 
@@ -114,6 +114,15 @@ In **Archiviazione** puoi verificare lo spazio occupato dai contenuti letti e no
 - Android può rinviare gli aggiornamenti in background e i backup per risparmiare batteria.
 - La versione minima del sistema operativo supportata è Android 8.0.
 
+## Novità della versione 1.1.1 rispetto alla 1.0.31
+
+- Nuove fonti social: X, Truth Social
+- Modelli di estrazione personalizzati: JSON, selettori CSS
+- Download centralizzato dei modelli da GitHub
+- Rimossi i traduttori locali per la qualità insoddisfacente, mantenendo solo Google Translate senza chiave API
+- Supporto video: Telegram e pagine web
+- Numerose modifiche estetiche
+
 ## Novità della versione 1.0.31 rispetto alla 1.0.1
 
 ### Interfaccia e lettura
@@ -194,11 +203,11 @@ In **Archiviazione** puoi verificare lo spazio occupato dai contenuti letti e no
 
 ## Verifica dell'APK
 
-Il 27 dicembre 2026, nessuno dei 65 motori ha segnalato il file come dannoso (0/65).
+Il 1° gennaio 2027, nessuno dei 68 motori ha segnalato il file come dannoso (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 byte
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 byte
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Novità

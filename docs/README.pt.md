@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português** · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** é um leitor de notícias e uma central de informações completa. Reúna suas assinaturas em um único feed, baixe artigos com imagens e leia-os offline. O RSSrd não exige uma conta nem um servidor próprio.
+**RSSrd 1.1.1** é um leitor de notícias e uma central de informações completa. Reúna suas assinaturas em um único feed, baixe artigos com imagens e leia-os offline. O RSSrd não exige uma conta nem um servidor próprio.
 
 O aplicativo utiliza uma interface nativa do Android e oferece tradução automática offline, armazenamento local de dados e backups automáticos. O RSSrd não exige cadastro nem servidor próprio.
 
@@ -114,6 +114,15 @@ Em **Armazenamento**, você pode verificar o espaço ocupado pelo conteúdo lido
 - O Android pode adiar atualizações em segundo plano e backups para economizar bateria.
 - A versão mínima do sistema operacional compatível é Android 8.0.
 
+## Novidades da versão 1.1.1 em relação à 1.0.31
+
+- Novas fontes de redes sociais: X, Truth Social
+- Modelos de extração personalizados: JSON, seletores CSS
+- Download centralizado de modelos do GitHub
+- Tradutores locais removidos devido à qualidade insatisfatória, mantendo apenas o Google Translate sem chave de API
+- Suporte a vídeos: Telegram e páginas da web
+- Diversas mudanças visuais
+
 ## Novidades da versão 1.0.31 em relação à 1.0.1
 
 ### Interface e leitura
@@ -194,11 +203,11 @@ Em **Armazenamento**, você pode verificar o espaço ocupado pelo conteúdo lido
 
 ## Verificação do APK
 
-Em 27 de dezembro de 2026, nenhum dos 65 mecanismos sinalizou o arquivo como malicioso (0/65).
+Em 1 de janeiro de 2027, nenhum dos 68 mecanismos sinalizou o arquivo como malicioso (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 bytes
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 bytes
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Novidades

@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · **Tiếng Việt** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** là trình đọc tin tức và trung tâm thông tin tất cả trong một. Tập hợp các đăng ký của bạn vào một nguồn cấp dữ liệu, tải xuống bài viết kèm hình ảnh và đọc ngoại tuyến. RSSrd không yêu cầu tài khoản hay máy chủ tự lưu trữ.
+**RSSrd 1.1.1** là trình đọc tin tức và trung tâm thông tin tất cả trong một. Tập hợp các đăng ký của bạn vào một nguồn cấp dữ liệu, tải xuống bài viết kèm hình ảnh và đọc ngoại tuyến. RSSrd không yêu cầu tài khoản hay máy chủ tự lưu trữ.
 
 Ứng dụng sử dụng giao diện Android gốc và hỗ trợ dịch máy ngoại tuyến, lưu trữ dữ liệu cục bộ và sao lưu tự động. RSSrd không yêu cầu đăng ký hay máy chủ riêng.
 
@@ -114,6 +114,15 @@ Trong **Bộ nhớ**, bạn có thể kiểm tra dung lượng mà nội dung đ
 - Android có thể trì hoãn cập nhật nền và sao lưu để tiết kiệm pin.
 - Phiên bản hệ điều hành tối thiểu được hỗ trợ là Android 8.0.
 
+## Điểm mới trong phiên bản 1.1.1 so với 1.0.31
+
+- Nguồn mạng xã hội mới: X, Truth Social
+- Mẫu trích xuất nội dung do người dùng định nghĩa: JSON, bộ chọn CSS
+- Tải xuống tập trung các mẫu từ GitHub
+- Loại bỏ các trình dịch cục bộ do chất lượng không đạt yêu cầu, chỉ giữ lại Google Translate không cần khóa API
+- Hỗ trợ video: Telegram và các trang web
+- Nhiều thay đổi về giao diện
+
 ## Điểm mới trong phiên bản 1.0.31 so với 1.0.1
 
 ### Giao diện và đọc
@@ -194,11 +203,11 @@ Trong **Bộ nhớ**, bạn có thể kiểm tra dung lượng mà nội dung đ
 
 ## Xác minh APK
 
-Vào ngày 27 tháng 12 năm 2026, không có công cụ nào trong số 65 công cụ đánh dấu tệp là độc hại (0/65).
+Vào ngày 1 tháng 1 năm 2027, không có công cụ nào trong số 68 công cụ đánh dấu tệp là độc hại (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 byte
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 byte
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Có gì mới

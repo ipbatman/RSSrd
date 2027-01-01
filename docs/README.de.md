@@ -2,7 +2,7 @@
 
 [English](../README.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** ist ein Nachrichtenleser und eine zentrale Informationsplattform. Führen Sie Ihre Abonnements in einem Feed zusammen, laden Sie Artikel mit Bildern herunter und lesen Sie sie offline. RSSrd benötigt weder ein Konto noch einen eigenen Server.
+**RSSrd 1.1.1** ist ein Nachrichtenleser und eine zentrale Informationsplattform. Führen Sie Ihre Abonnements in einem Feed zusammen, laden Sie Artikel mit Bildern herunter und lesen Sie sie offline. RSSrd benötigt weder ein Konto noch einen eigenen Server.
 
 Die App verwendet eine native Android-Oberfläche und unterstützt maschinelle Offline-Übersetzung, lokale Datenspeicherung und automatische Sicherungen. RSSrd benötigt weder eine Registrierung noch einen eigenen Server.
 
@@ -114,6 +114,15 @@ Unter **Speicher** können Sie den Speicherbedarf gelesener und ungelesener Inha
 - Android kann Hintergrundaktualisierungen und Sicherungen verschieben, um den Akku zu schonen.
 - Die niedrigste unterstützte Betriebssystemversion ist Android 8.0.
 
+## Neuerungen in Version 1.1.1 gegenüber 1.0.31
+
+- Neue Social-Media-Quellen: X, Truth Social
+- Benutzerdefinierte Parsing-Vorlagen: JSON, CSS-Selektoren
+- Zentraler Download von Vorlagen über GitHub
+- Lokale Übersetzer wurden aufgrund unzureichender Qualität entfernt. Es bleibt nur Google Translate ohne API-Schlüssel
+- Videounterstützung: Telegram und Webseiten
+- Zahlreiche kosmetische Änderungen
+
 ## Neuerungen in Version 1.0.31 gegenüber 1.0.1
 
 ### Oberfläche und Lesen
@@ -194,11 +203,11 @@ Unter **Speicher** können Sie den Speicherbedarf gelesener und ungelesener Inha
 
 ## APK-Überprüfung
 
-Am 27. Dezember 2026 stufte keine der 65 Prüf-Engines die Datei als schädlich ein (0/65).
+Am 1. Januar 2027 stufte keine der 68 Prüf-Engines die Datei als schädlich ein (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 Bytes
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 Bytes
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Neuigkeiten

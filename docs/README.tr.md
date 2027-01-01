@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **Türkçe** · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** bir haber okuyucu ve hepsi bir arada bilgi merkezidir. Aboneliklerinizi tek bir akışta birleştirin, makaleleri görsellerle birlikte indirin ve çevrimdışı okuyun. RSSrd hesap veya kendi barındırdığınız bir sunucu gerektirmez.
+**RSSrd 1.1.1** bir haber okuyucu ve hepsi bir arada bilgi merkezidir. Aboneliklerinizi tek bir akışta birleştirin, makaleleri görsellerle birlikte indirin ve çevrimdışı okuyun. RSSrd hesap veya kendi barındırdığınız bir sunucu gerektirmez.
 
 Uygulama yerel Android arayüzünü kullanır ve çevrimdışı makine çevirisini, yerel veri depolamayı ve otomatik yedeklemeleri destekler. RSSrd kayıt olmayı veya kendi sunucunuzu gerektirmez.
 
@@ -114,6 +114,15 @@ Uygulamayı yeniden yüklemeden önce ayarlarınızı ve içeriğinizi uygulama 
 - Android pil gücünü korumak için arka plan güncellemelerini ve yedeklemeleri erteleyebilir.
 - Desteklenen en düşük işletim sistemi sürümü Android 8.0'dır.
 
+## 1.0.31'e kıyasla 1.1.1 sürümündeki yenilikler
+
+- Yeni sosyal medya kaynakları: X, Truth Social
+- Kullanıcı tanımlı içerik ayrıştırma şablonları: JSON, CSS seçicileri
+- Şablonları GitHub üzerinden merkezi olarak indirme
+- Kaliteleri yetersiz olduğu için yerel çeviriciler kaldırıldı, yalnızca API anahtarı gerektirmeyen Google Translate bırakıldı
+- Video desteği: Telegram ve web sayfaları
+- Çok sayıda görsel düzenleme
+
 ## 1.0.1'e kıyasla 1.0.31 sürümündeki yenilikler
 
 ### Arayüz ve okuma
@@ -194,11 +203,11 @@ Uygulamayı yeniden yüklemeden önce ayarlarınızı ve içeriğinizi uygulama 
 
 ## APK doğrulaması
 
-27 Aralık 2026'da 65 motorun hiçbiri dosyayı zararlı olarak işaretlemedi (0/65).
+1 Ocak 2027'de 68 motorun hiçbiri dosyayı zararlı olarak işaretlemedi (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 bayt
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 bayt
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Yenilikler

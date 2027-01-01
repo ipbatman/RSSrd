@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · **한국어** · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31**은 뉴스 리더이자 올인원 정보 허브입니다. 구독을 하나의 피드로 모으고, 이미지와 함께 기사를 다운로드하여 오프라인으로 읽으세요. RSSrd는 계정이나 직접 호스팅하는 서버가 필요하지 않습니다.
+**RSSrd 1.1.1**은 뉴스 리더이자 올인원 정보 허브입니다. 구독을 하나의 피드로 모으고, 이미지와 함께 기사를 다운로드하여 오프라인으로 읽으세요. RSSrd는 계정이나 직접 호스팅하는 서버가 필요하지 않습니다.
 
 앱은 네이티브 Android 인터페이스를 사용하며 오프라인 기계 번역, 로컬 데이터 저장 및 자동 백업을 지원합니다. RSSrd를 사용하려면 가입하거나 자체 서버를 운영할 필요가 없습니다.
 
@@ -114,6 +114,15 @@ RSSrd는 라이브러리를 로컬 SQLite 데이터베이스에 저장합니다.
 - Android는 배터리 절약을 위해 백그라운드 업데이트 및 백업을 연기할 수 있습니다.
 - 지원하는 운영체제의 최소 버전은 Android 8.0입니다.
 
+## 1.0.31 대비 1.1.1 버전의 새로운 기능
+
+- 새로운 소셜 미디어 소스: X, Truth Social
+- 사용자 정의 콘텐츠 추출 템플릿: JSON, CSS 선택자
+- GitHub에서 템플릿을 일괄 다운로드
+- 번역 품질이 만족스럽지 않아 로컬 번역기를 제거하고 API 키가 필요 없는 Google Translate만 유지
+- 동영상 지원: Telegram 및 웹 페이지
+- 다양한 외관 개선
+
 ## 1.0.1 대비 1.0.31 버전의 새로운 기능
 
 ### 인터페이스 및 읽기
@@ -194,11 +203,11 @@ RSSrd는 라이브러리를 로컬 SQLite 데이터베이스에 저장합니다.
 
 ## APK 검증
 
-2026년 12월 27일, 65개의 엔진 중 어느 것도 파일을 악성으로 표시하지 않았습니다(0/65).
+2027년 1월 1일, 68개의 엔진 중 어느 것도 파일을 악성으로 표시하지 않았습니다(0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30,921,651바이트
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3,712,003바이트
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## 새로운 기능

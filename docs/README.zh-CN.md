@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · **简体中文** · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** 是一款新闻阅读器，也是一站式信息中心。将订阅汇集到一个信息流中，下载带图片的文章并离线阅读。RSSrd 无需账户，也不需要自行托管服务器。
+**RSSrd 1.1.1** 是一款新闻阅读器，也是一站式信息中心。将订阅汇集到一个信息流中，下载带图片的文章并离线阅读。RSSrd 无需账户，也不需要自行托管服务器。
 
 应用采用原生 Android 界面，支持离线机器翻译、本地数据存储和自动备份。RSSrd 无需注册或自建服务器。
 
@@ -114,6 +114,15 @@ RSSrd 将您的资料库保存在本地 SQLite 数据库中。保存的文章、
 - Android 可能会推迟后台更新和备份以节省电量。
 - 最低支持的操作系统版本为 Android 8.0。
 
+## 1.1.1 版本相比 1.0.31 的新功能
+
+- 新增社交媒体来源：X、Truth Social
+- 用户自定义解析模板：JSON、CSS 选择器
+- 从 GitHub 集中下载模板
+- 因翻译质量不理想，移除了本地翻译器，仅保留无需 API 密钥的 Google Translate
+- 视频支持：Telegram 和网页
+- 多项外观调整
+
 ## 1.0.31 版本相比 1.0.1 的新功能
 
 ### 界面与阅读
@@ -194,11 +203,11 @@ RSSrd 将您的资料库保存在本地 SQLite 数据库中。保存的文章、
 
 ## APK 验证
 
-2026年12月27日，65个检测引擎均未将该文件标记为恶意文件（0/65）。
+2027年1月1日，68个检测引擎均未将该文件标记为恶意文件（0/68）。
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30,921,651 字节
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3,712,003 字节
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## 更新内容

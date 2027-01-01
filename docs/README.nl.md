@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · **Nederlands** · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** is een nieuwslezer en een alles-in-één informatiecentrum. Breng uw abonnementen samen in één feed, download artikelen met afbeeldingen en lees ze offline. RSSrd vereist geen account of eigen server.
+**RSSrd 1.1.1** is een nieuwslezer en een alles-in-één informatiecentrum. Breng uw abonnementen samen in één feed, download artikelen met afbeeldingen en lees ze offline. RSSrd vereist geen account of eigen server.
 
 De app gebruikt een native Android-interface en ondersteunt offline machinevertaling, lokale gegevensopslag en automatische back-ups. RSSrd vereist geen registratie of eigen server.
 
@@ -114,6 +114,15 @@ Onder **Opslag** kunt u controleren hoeveel ruimte gelezen en ongelezen inhoud i
 - Android kan updates op de achtergrond en back-ups uitstellen om de batterij te sparen.
 - De minimaal ondersteunde versie van het besturingssysteem is Android 8.0.
 
+## Nieuw in versie 1.1.1 ten opzichte van 1.0.31
+
+- Nieuwe bronnen van sociale media: X, Truth Social
+- Door gebruikers gedefinieerde extractiesjablonen: JSON, CSS-selectors
+- Centraal downloaden van sjablonen via GitHub
+- Lokale vertaalfuncties zijn vanwege onvoldoende kwaliteit verwijderd. Alleen Google Translate zonder API-sleutel blijft beschikbaar
+- Video-ondersteuning: Telegram en webpagina’s
+- Talrijke cosmetische wijzigingen
+
 ## Nieuw in versie 1.0.31 ten opzichte van 1.0.1
 
 ### Interface en lezen
@@ -194,11 +203,11 @@ Onder **Opslag** kunt u controleren hoeveel ruimte gelezen en ongelezen inhoud i
 
 ## APK-verificatie
 
-Op 27 december 2026 merkte geen van de 65 engines het bestand als schadelijk aan (0/65).
+Op 1 januari 2027 merkte geen van de 68 engines het bestand als schadelijk aan (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30.921.651 bytes
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3.712.003 bytes
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## Wat is er nieuw

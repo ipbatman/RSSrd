@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Português](docs/README.pt.md) · [Nederlands](docs/README.nl.md) · [Polski](docs/README.pl.md) · [Русский](docs/README.ru.md) · [Українська](docs/README.uk.md) · [Türkçe](docs/README.tr.md) · [العربية](docs/README.ar.md) · [فارسی](docs/README.fa.md) · [עברית](docs/README.he.md) · [हिन्दी](docs/README.hi.md) · [Bahasa Indonesia](docs/README.id.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [ไทย](docs/README.th.md) · [Tiếng Việt](docs/README.vi.md) · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md)
 
-**RSSrd 1.0.31** is a news reader and an all-in-one information hub. Bring your subscriptions together in a single feed, download articles with images, and read them offline. RSSrd requires neither an account nor a self-hosted server.
+**RSSrd 1.1.1** is a news reader and an all-in-one information hub. Bring your subscriptions together in a single feed, download articles with images, and read them offline. RSSrd requires neither an account nor a self-hosted server.
 
 The app uses a native Android interface and supports offline machine translation, local data storage, and automatic backups. RSSrd requires neither registration nor a self-hosted server.
 
@@ -114,6 +114,15 @@ In **Storage**, you can check how much space read and unread content occupies, c
 - Android may postpone background updates and backups to conserve battery power.
 - The minimum supported operating system version is Android 8.0.
 
+## What's new in version 1.1.1 compared to 1.0.31
+
+- New social media sources: X, Truth Social
+- User-defined parsing templates: JSON, CSS selectors
+- Centralized template downloads from GitHub
+- Removed local translators (their quality was unsatisfactory), keeping only Google Translate without an API key
+- Video support: Telegram and web pages
+- Numerous cosmetic changes
+
 ## What's new in version 1.0.31 compared to 1.0.1
 
 ### Interface and reading
@@ -194,11 +203,11 @@ In **Storage**, you can check how much space read and unread content occupies, c
 
 ## APK verification
 
-On 27 December 2026, none of 65 engines flagged the file as malicious (0/65).
+On 1 January 2027, none of the 68 engines flagged the file as malicious (0/68).
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30,921,651 bytes
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3,712,003 bytes
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## What's new

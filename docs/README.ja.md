@@ -2,7 +2,7 @@
 
 [English](../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md) · [فارسی](README.fa.md) · [עברית](README.he.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · **日本語** · [한국어](README.ko.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
-**RSSrd 1.0.31** は、ニュースリーダーであり、あらゆる情報をまとめるための総合ツールです。購読を一つのフィードにまとめ、記事を画像とともにダウンロードしてオフラインで読むことができます。RSSrd の使用にアカウントも独自のサーバーも必要ありません。
+**RSSrd 1.1.1** は、ニュースリーダーであり、あらゆる情報をまとめるための総合ツールです。購読を一つのフィードにまとめ、記事を画像とともにダウンロードしてオフラインで読むことができます。RSSrd の使用にアカウントも独自のサーバーも必要ありません。
 
 アプリはネイティブ Android インターフェースを使用し、オフライン機械翻訳、ローカルデータ保存、自動バックアップに対応しています。RSSrd の利用に登録や独自のサーバーは必要ありません。
 
@@ -114,6 +114,15 @@ RSSrd はライブラリをローカルの SQLite データベースに保存し
 - Android はバッテリー消費を抑えるため、バックグラウンド更新やバックアップを延期する場合があります。
 - 対応する OS の最小バージョンは Android 8.0 です。
 
+## 1.0.31 と比較したバージョン 1.1.1 の新機能
+
+- 新しいソーシャルメディアソース：X、Truth Social
+- ユーザー定義の解析テンプレート：JSON、CSSセレクター
+- GitHubからのテンプレートの一括ダウンロード
+- 翻訳品質が不十分だったためローカル翻訳機能を削除し、APIキー不要のGoogle Translateのみを残しました
+- 動画対応：Telegramとウェブページ
+- 外観の細かな変更を多数実施
+
 ## 1.0.1 と比較したバージョン 1.0.31 の新機能
 
 ### インターフェースと閲覧
@@ -194,11 +203,11 @@ RSSrd はライブラリをローカルの SQLite データベースに保存し
 
 ## APK の検証
 
-2026年12月27日、65のエンジンのうちファイルを悪意のあるものとして検出したエンジンはありませんでした（0/65）。
+2027年1月1日、68のエンジンのうちファイルを悪意のあるものとして検出したエンジンはありませんでした（0/68）。
 
-- [VirusTotal – 0/65](https://www.virustotal.com/gui/file/d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9?nocache=1)
-- APK: `RSSrd v1.0.31.apk` · 30,921,651 バイト
-- SHA-256: `d4d82a233ed427e9ca809767dc0cf89217cc740bb36ef75af44ff08846183ad9`
+- [VirusTotal – 0/68](https://www.virustotal.com/gui/file/11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91?nocache=1)
+- APK: `RSSrd v1.1.1.apk` · 3,712,003 バイト
+- SHA-256: `11d1ff582bfcd20b4db4020a0b80072a7c68081fc9f62711aff8554446856f91`
 
 
 ## 新着情報
